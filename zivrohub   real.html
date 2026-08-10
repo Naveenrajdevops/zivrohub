@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZivroHub - Online Shopping</title>
+
+<style>
+/* ZivroHub - visual redesign based on the supplied reference */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#f6f7f9;color:#172033;transition:.3s}
+body.dark{background:#0b1220;color:#fff}
+body.dark .category-card,body.dark .product-card,body.dark .cart-sidebar,body.dark .checkout-box{background:#182235;color:#fff}
+body.dark .product-info h3,body.dark .filter-section h2,body.dark .section-title{color:#fff}body.dark .product-info p,body.dark .category-card p{color:#cbd5e1}body.dark .price{color:#6ee7d8}body.dark .filter-section select{background:#182235;color:#fff;border-color:#3a465b}
+
+header{
+  height:55px;background:#101827;color:#fff;padding:0 4%;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(255,255,255,.04)
+}
+.logo{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#e9dfc9;letter-spacing:-1px;white-space:nowrap;text-shadow:0 1px 1px rgba(255,255,255,.12),0 2px 5px rgba(0,0,0,.28)}
+.logo span{color:#e9dfc9}
+.search-box{flex:1;max-width:470px;height:40px;display:flex;background:#374151;border:1px solid #4b5563;border-radius:7px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.search-box input{width:100%;padding:10px 14px;border:none;outline:none;background:transparent;color:#fff;font-size:14px}
+.search-box input::placeholder{color:#aeb5c1}
+.search-box button{width:50px;border:0;background:transparent;color:#d8c99f;cursor:pointer;font-size:20px}
+.header-buttons{display:flex;gap:8px;align-items:center}
+.header-btn{width:40px;height:38px;border-radius:9px;background:linear-gradient(#f4f4f2,#cfcfc9);border:1px solid #8b929d;color:#172033;cursor:pointer;font-size:18px}
+.cart-button{background:linear-gradient(135deg,#f3eee0,#c8b98d);color:#111827;padding:10px 15px;border-radius:9px;border:1px solid #a99b78;cursor:pointer;font-weight:700;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+
+.hero{
+  min-height:300px;background:linear-gradient(115deg,#111b2a 0%,#111b2a 47%,#182238 100%);
+  color:#fff;display:flex;align-items:center;justify-content:space-between;
+  padding:30px 7%;gap:30px;overflow:hidden;position:relative
+}
+.hero:after{content:"";position:absolute;right:-120px;top:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(211,193,143,.13),transparent 65%)}
+.hero-text{max-width:610px;z-index:2}
+.hero-text h1{font-family:Georgia,serif;font-size:50px;line-height:1.05;margin-bottom:12px;letter-spacing:-1px}
+.hero-text h1 span{color:#e9dfc9;text-shadow:0 2px 5px rgba(0,0,0,.3)}
+.hero-text p{font-size:17px;line-height:1.55;margin-bottom:24px;color:#cbd0d8;max-width:590px}
+.shop-now{padding:13px 24px;background:linear-gradient(135deg,#efe6cf,#c4b27d);color:#171717;border:1px solid #a89568;border-radius:7px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.hero-image{font-size:110px;z-index:2;filter:drop-shadow(0 12px 12px rgba(0,0,0,.35));display:flex;align-items:center;justify-content:center;min-width:430px}
+.hub-visual{width:410px;height:230px;position:relative}
+.hub-ring{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:150px;height:95px;border:8px solid #c8b98d;border-radius:50%;background:linear-gradient(#4a5260,#242b38);box-shadow:0 12px 18px #080d16}
+.hub-ring:after{content:"Hub";position:absolute;inset:17px 0 auto;text-align:center;font:bold 36px Georgia,serif;color:#e5d8b7;text-shadow:0 2px 2px #111}
+.hub-node{position:absolute;background:linear-gradient(#f8f6ed,#b8bdc5);border:4px solid #d2c39a;border-radius:13px;width:82px;height:58px;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 8px 15px rgba(0,0,0,.3)}
+.hub-node.n1{left:25px;top:15px}.hub-node.n2{right:25px;top:20px}.hub-node.n3{left:5px;bottom:7px}.hub-node.n4{right:5px;bottom:8px}
+.hub-line{position:absolute;height:4px;background:#c8b98d;transform-origin:left center;left:50%;top:54%;width:130px;opacity:.8}
+.hub-line.l1{transform:rotate(205deg)}.hub-line.l2{transform:rotate(-25deg)}.hub-line.l3{transform:rotate(155deg)}.hub-line.l4{transform:rotate(25deg)}
+
+.section-title{text-align:center;margin:38px 0 22px;font-size:31px;font-weight:800;color:#101827;letter-spacing:-.4px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:0 4%}
+.category-card{
+  height:154px;background:linear-gradient(145deg,#101a2a,#172236);color:#fff;padding:15px;text-align:center;
+  border-radius:13px;cursor:pointer;transition:.25s;box-shadow:0 5px 12px rgba(0,0,0,.16);
+  border:1px solid #273449;display:flex;flex-direction:column;align-items:center;justify-content:center
+}
+.category-card:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.category-icon{width:112px;height:78px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px;margin-bottom:7px;box-shadow:0 4px 10px rgba(0,0,0,.25)}.category-icon img{width:100%;height:100%;object-fit:cover}
+.category-card h3{font-size:18px;margin:2px 0 3px}
+.category-card p{color:#c7cbd2;font-size:14px}
+
+.filter-section{padding:34px 4% 16px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.filter-section h2{font-size:25px;color:#101827;letter-spacing:-.2px}
+.filter-section select{padding:12px 40px 12px 14px;border:1px solid #c8ced8;border-radius:8px;background:#fff;color:#172033;font-weight:600;box-shadow:0 2px 7px rgba(15,23,42,.06)}
+
+.products{padding:0 4% 55px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 5px 18px rgba(15,23,42,.09);transition:.25s;position:relative;border:1px solid #e5e9ef}
+.product-card:hover{transform:translateY(-5px)}
+.product-image{height:225px;display:flex;align-items:center;justify-content:center;background:#f4f6f8;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.product-card:hover .product-image img{transform:scale(1.05)}
+.wishlist{position:absolute;top:10px;right:10px;background:#fff;border:0;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:20px;box-shadow:0 2px 7px rgba(0,0,0,.12)}
+.wishlist.active{color:red}
+.product-info{padding:16px}
+.product-info h3{margin-bottom:7px;font-size:17px}
+.product-info p{color:#687386;font-size:13px;margin-bottom:8px}
+.rating{color:#f59e0b;margin-bottom:7px;letter-spacing:1px;font-size:14px}
+.product-meta{font-size:12px;color:#718096;margin:0 0 10px}.price{font-size:20px;font-weight:800;color:#0f766e;margin-bottom:11px}
+.add-cart{width:100%;padding:11px;background:#111827;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700;letter-spacing:.1px}
+.add-cart:hover{background:#cbbd92;color:#111}
+
+.cart-sidebar{position:fixed;top:0;right:-450px;width:420px;max-width:100%;height:100vh;background:#fff;z-index:2000;box-shadow:-5px 0 20px rgba(0,0,0,.2);transition:.4s;padding:25px;display:flex;flex-direction:column}
+.cart-sidebar.open{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:15px;border-bottom:1px solid #ddd}
+.close-cart{border:none;background:none;font-size:28px;cursor:pointer}
+.cart-items{flex:1;overflow-y:auto;padding:20px 0}
+.cart-item{display:flex;gap:12px;border-bottom:1px solid #ddd;padding:15px 0}
+.cart-item-image{width:72px;height:72px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;border-radius:8px;overflow:hidden;flex-shrink:0}.cart-item-image img{width:100%;height:100%;object-fit:cover}
+.cart-item-info{flex:1}.cart-item-info h4{margin-bottom:5px}.cart-price{color:#0f766e;font-weight:800}
+.quantity{display:flex;align-items:center;gap:10px;margin-top:8px}.quantity button{width:28px;height:28px;border:none;background:#e5e7eb;cursor:pointer;border-radius:4px}
+.remove-item{color:red;border:none;background:none;cursor:pointer;margin-top:5px}
+.cart-footer{border-top:1px solid #ddd;padding-top:20px}.total{display:flex;justify-content:space-between;font-size:22px;font-weight:bold;margin-bottom:15px}
+.checkout-btn{width:100%;padding:14px;background:#111827;color:white;border:none;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer}
+
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:3000;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}.checkout-box{background:#fff;width:500px;max-width:100%;padding:30px;border-radius:10px;position:relative}
+.checkout-box h2{margin-bottom:20px}.close-modal{position:absolute;right:20px;top:15px;border:none;background:none;font-size:25px;cursor:pointer}
+.checkout-box input,.checkout-box textarea,.checkout-box select{width:100%;padding:12px;margin-bottom:12px;border:1px solid #ddd;border-radius:5px;outline:none}
+.place-order{width:100%;padding:14px;background:#111827;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:bold}
+
+footer{background:#101827;color:white;padding:40px 5%;margin-top:30px}.footer-content{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+footer h3{color:#d9c99b;margin-bottom:15px}footer p{color:#ccc;line-height:1.7}.copyright{text-align:center;border-top:1px solid #444;margin-top:30px;padding-top:20px;color:#aaa}
+
+@media(max-width:1000px){.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(3,1fr)}.hero-text h1{font-size:40px}.hero-image{min-width:320px}.hub-visual{transform:scale(.82)}}
+@media(max-width:700px){
+ header{height:auto;padding:10px 4%;flex-wrap:wrap}.search-box{order:3;flex-basis:100%;max-width:none}
+ .hero{flex-direction:column;text-align:center;padding:40px 5%}.hero-image{min-width:auto}.hub-visual{transform:scale(.75);margin-top:-20px}
+ .products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}.footer-content{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:450px){.products,.categories{grid-template-columns:1fr}.hero-text h1{font-size:32px}.footer-content{grid-template-columns:1fr}.hub-visual{transform:scale(.65);margin-left:-55px}}
+
+/* ===== ZivroHub Advanced Features ===== */
+.promo-bar{background:#c8b98d;color:#111827;text-align:center;padding:9px;font-weight:800;font-size:14px}.promo-bar button{margin-left:10px;border:0;background:#111827;color:#fff;padding:5px 10px;border-radius:5px;cursor:pointer}
+.deals-strip{margin:25px 4% 10px;background:linear-gradient(135deg,#101827,#1e2b40);color:#fff;border-radius:14px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.deal-title{font-size:22px;font-weight:800}.deal-sub{color:#cbd5e1;margin-top:4px}.countdown{font-size:24px;font-weight:900;color:#e9dfc9;min-width:120px;text-align:center}.section-tools{padding:0 4% 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.filter-chip,.filter-toggle{border:1px solid #d4d9e1;background:#fff;padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:700}.filter-chip.active{background:#111827;color:#fff}.filter-drawer{display:none;margin:0 4% 20px;padding:18px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 5px 16px rgba(0,0,0,.08);grid-template-columns:repeat(4,1fr);gap:14px}.filter-drawer.show{display:grid}.filter-drawer label{font-size:12px;font-weight:800;color:#4b5563;display:block;margin-bottom:5px}.filter-drawer input,.filter-drawer select{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:7px}.filter-actions{display:flex;align-items:end;gap:8px}.filter-actions button{padding:9px 12px;border:0;border-radius:7px;cursor:pointer;font-weight:700}.apply-filter{background:#111827;color:#fff}.clear-filter{background:#e5e7eb}.product-badge{position:absolute;left:10px;top:10px;background:#c8b98d;color:#111;padding:5px 8px;border-radius:5px;font-size:11px;font-weight:900}.stock-low{background:#fee2e2;color:#991b1b}.product-card .quick-view{width:100%;margin-top:8px;padding:9px;background:#f1f3f5;border:1px solid #d8dde5;border-radius:7px;cursor:pointer;font-weight:700}.load-more-wrap{text-align:center;padding:0 0 35px}.load-more{padding:12px 25px;border:0;background:#111827;color:#fff;border-radius:8px;font-weight:800;cursor:pointer}.modal.large .checkout-box{max-height:90vh;overflow:auto}.product-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.detail-img{width:100%;height:340px;object-fit:cover;border-radius:10px;background:#f3f4f6}.detail-price{font-size:28px;font-weight:900;color:#0f766e;margin:12px 0}.detail-rating{color:#f59e0b;font-size:18px}.detail-specs{padding-left:18px;line-height:1.8;color:#4b5563}.detail-actions{display:flex;gap:10px;margin-top:18px}.detail-actions button{flex:1;padding:12px;border:0;border-radius:7px;font-weight:800;cursor:pointer}.primary-action{background:#111827;color:#fff}.secondary-action{background:#e9dfc9;color:#111}.review-box{margin-top:18px;border-top:1px solid #ddd;padding-top:15px}.review{padding:9px 0;border-bottom:1px solid #eee}.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.account-grid input{margin-bottom:0!important}.tabs{display:flex;gap:8px;margin-bottom:15px}.tabs button{flex:1;padding:10px;border:1px solid #ddd;background:#f5f5f5;border-radius:6px;cursor:pointer}.tabs button.active{background:#111827;color:#fff}.account-msg{font-size:13px;color:#0f766e;margin:8px 0}.order-card{border:1px solid #ddd;border-radius:9px;padding:14px;margin-bottom:12px}.order-status{font-weight:800;color:#0f766e}.track-line{display:flex;justify-content:space-between;position:relative;margin:20px 0}.track-step{text-align:center;font-size:11px;z-index:1;width:20%}.track-dot{width:18px;height:18px;border-radius:50%;background:#d1d5db;margin:0 auto 5px}.track-step.done .track-dot{background:#0f766e}.pincode-box{display:flex;gap:8px;margin:10px 0}.pincode-box input{flex:1;padding:10px;border:1px solid #ddd;border-radius:6px}.pincode-box button{padding:10px;border:0;background:#111827;color:#fff;border-radius:6px}.recent-grid,.featured-grid{padding:0 4% 25px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.mini-card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;cursor:pointer}.mini-card img{width:100%;height:130px;object-fit:cover}.mini-card div{padding:9px;font-size:13px;font-weight:700}.mobile-nav{display:none}.search-suggestions{position:absolute;top:48px;left:0;right:0;background:#fff;color:#111;z-index:4000;border-radius:0 0 8px 8px;box-shadow:0 5px 15px rgba(0,0,0,.2);overflow:hidden}.search-suggestions div{padding:10px 13px;cursor:pointer}.search-suggestions div:hover{background:#f3f4f6}.search-wrap{position:relative;flex:1;max-width:470px}.search-wrap .search-box{max-width:none}.payment-fields{display:none}.payment-fields.show{display:block}.payment-fields input{margin-bottom:10px!important}.success-box{text-align:center;padding:20px}.success-box .big{font-size:55px}.cart-summary-line{display:flex;justify-content:space-between;margin:7px 0}.coupon-row{display:flex;gap:7px;margin:10px 0}.coupon-row input{flex:1;margin:0!important}.coupon-row button{padding:10px;border:0;background:#c8b98d;border-radius:6px;font-weight:800}.delivery-note{font-size:12px;color:#0f766e}.dark .filter-drawer,.dark .filter-chip,.dark .filter-toggle,.dark .mini-card{background:#182235;color:#fff;border-color:#374151}.dark .filter-drawer input,.dark .filter-drawer select{background:#111827;color:#fff;border-color:#374151}.dark .quick-view{background:#243044;color:#fff;border-color:#374151}.dark .mini-card div{color:#fff}
+@media(max-width:900px){.filter-drawer{grid-template-columns:repeat(2,1fr)}.recent-grid,.featured-grid{grid-template-columns:repeat(3,1fr)}.deals-strip{flex-direction:column;text-align:center}}
+@media(max-width:600px){.product-detail-grid,.account-grid{grid-template-columns:1fr}.filter-drawer{grid-template-columns:1fr}.recent-grid,.featured-grid{grid-template-columns:repeat(2,1fr)}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#101827;color:#fff;z-index:2500;justify-content:space-around;padding:9px 4px}.mobile-nav button{background:none;border:0;color:#fff;font-size:11px}.mobile-nav span{display:block;font-size:19px}.deals-strip{margin-bottom:8px}.cart-sidebar{padding-bottom:75px}}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<div class="promo-bar">🎉 First order? Get 20% OFF with <b>ZIVRO20</b><button onclick="openCheckout()">Shop Deals</button></div>
+<header>
+
+    <div class="logo">
+        Zivro<span>Hub</span>
+    </div>
+
+    <div class="search-wrap"><div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products..."
+        >
+        <button onclick="searchProducts()">🔍</button>
+    </div>
+
+    <div class="header-buttons">
+
+        <button
+            class="header-btn"
+            onclick="toggleDarkMode()">
+            🌙
+        </button>
+
+        <button class="header-btn" onclick="openAccount()">👤</button>
+
+        <button
+            class="cart-button"
+            onclick="openCart()">
+            🛒 Cart
+            (<span id="cartCount">0</span>)
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+            Welcome to
+            <span>ZivroHub</span>
+        </h1>
+
+        <p>
+            Discover amazing products at the best prices.
+            Shop your favourite products from the comfort
+            of your home.
+        </p>
+
+        <button
+            class="shop-now"
+            onclick="scrollToProducts()">
+            Shop Now 🛍️
+        </button>
+
+    </div>
+
+    <div class="hero-image" aria-label="ZivroHub marketplace illustration">
+        <div class="hub-visual">
+            <div class="hub-line l1"></div><div class="hub-line l2"></div>
+            <div class="hub-line l3"></div><div class="hub-line l4"></div>
+            <div class="hub-node n1">📱</div>
+            <div class="hub-node n2">🏠</div>
+            <div class="hub-node n3">👕</div>
+            <div class="hub-node n4">🏋️</div>
+            <div class="hub-ring"></div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CATEGORIES
+========================= -->
+
+<h2 class="section-title">
+    Shop By Category
+</h2>
+
+<section class="categories">
+
+    <div
+        class="category-card"
+        onclick="filterCategory('All')">
+
+        <div class="category-icon"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=500&q=85" alt="All products"></div>
+
+        <h3>All</h3>
+
+        <p>28 Products</p>
+
+    </div>
+
+
+    <div
+        class="category-card"
+        onclick="filterCategory('Electronics')">
+
+        <div class="category-icon"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=85" alt="Electronics"></div>
+
+        <h3>Electronics</h3>
+
+        <p>7 Products</p>
+
+    </div>
+
+
+    <div
+        class="category-card"
+        onclick="filterCategory('Fashion')">
+
+        <div class="category-icon"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=88" alt="Fashion"></div>
+
+        <h3>Fashion</h3>
+
+        <p>7 Products</p>
+
+    </div>
+
+
+    <div
+        class="category-card"
+        onclick="filterCategory('Home')">
+
+        <div class="category-icon"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=500&q=85" alt="Home"></div>
+
+        <h3>Home</h3>
+
+        <p>7 Products</p>
+
+    </div>
+
+
+    <div
+        class="category-card"
+        onclick="filterCategory('Fitness')">
+
+        <div class="category-icon"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=500&q=85" alt="Fitness"></div>
+
+        <h3>Fitness</h3>
+
+        <p>7 Products</p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PRODUCT FILTER
+========================= -->
+
+<section class="filter-section">
+
+    <h2 id="productTitle">
+        All Products
+    </h2>
+
+    <select
+        id="sortSelect"
+        onchange="sortProducts()">
+
+        <option value="default">
+            Sort Products
+        </option>
+
+        <option value="low">
+            Price: Low to High
+        </option>
+
+        <option value="high">
+            Price: High to Low
+        </option>
+
+    </select>
+
+</section>
+
+
+<!-- =========================
+     PRODUCTS
+========================= -->
+
+<section
+    class="products"
+    id="productContainer">
+</section>
+
+
+<!-- =========================
+     CART SIDEBAR
+========================= -->
+
+<div
+    class="cart-sidebar"
+    id="cartSidebar">
+
+    <div class="cart-header">
+
+        <h2>
+            Your Cart 🛒
+        </h2>
+
+        <button
+            class="close-cart"
+            onclick="closeCart()">
+            ×
+        </button>
+
+    </div>
+
+
+    <div
+        class="cart-items"
+        id="cartItems">
+
+    </div>
+
+
+    <div class="cart-footer">
+
+        <div class="total">
+
+            <span>
+                Total
+            </span>
+
+            <span>
+                ₹<span id="cartTotal">0</span>
+            </span>
+
+        </div>
+
+        <button
+            class="checkout-btn"
+            onclick="openCheckout()">
+
+            Proceed to Checkout
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CHECKOUT MODAL
+========================= -->
+
+<div
+    class="modal"
+    id="checkoutModal">
+
+    <div class="checkout-box">
+
+        <button
+            class="close-modal"
+            onclick="closeCheckout()">
+            ×
+        </button>
+
+        <h2>
+            Checkout 🧾
+        </h2>
+
+        <input
+            type="text"
+            id="customerName"
+            placeholder="Full Name">
+
+        <input
+            type="tel"
+            id="customerPhone"
+            placeholder="Phone Number">
+
+        <textarea
+            id="customerAddress"
+            rows="4"
+            placeholder="Delivery Address">
+        </textarea>
+
+        <select id="paymentMethod" onchange="showPaymentFields()">
+
+            <option value="">
+                Select Payment Method
+            </option>
+
+            <option value="cod">
+                Cash on Delivery
+            </option>
+
+            <option value="upi">
+                UPI
+            </option>
+
+            <option value="card">
+                Credit / Debit Card
+            </option>
+
+        </select>
+
+        <div id="checkoutSummary"></div><div class="coupon-row"><input id="couponInput" placeholder="Coupon code (try ZIVRO20)"><button onclick="applyCoupon()">Apply</button></div><div class="pincode-box"><input id="checkoutPincode" maxlength="6" placeholder="Delivery pincode"><button onclick="checkCheckoutPincode()">Check</button></div><div id="checkoutPincodeResult" class="delivery-note"></div><div id="paymentFields" class="payment-fields"></div>
+
+        <button
+            class="place-order"
+            onclick="placeOrder()">
+
+            Place Order
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+<section class="deals-strip">
+  <div><div class="deal-title">🔥 Deals of the Day</div><div class="deal-sub">Limited-time offers on selected ZivroHub products.</div></div>
+  <div class="countdown" id="dealCountdown">05:00:00</div>
+</section>
+
+<h2 class="section-title">Featured & Best Sellers</h2>
+<section class="featured-grid" id="featuredGrid"></section>
+
+<div class="section-tools">
+  <button class="filter-toggle" onclick="toggleFilters()">⚙️ Filters</button>
+  <button class="filter-chip active" onclick="filterCategory('All')">All</button>
+  <button class="filter-chip" onclick="filterCategory('Electronics')">Electronics</button>
+  <button class="filter-chip" onclick="filterCategory('Fashion')">Fashion</button>
+  <button class="filter-chip" onclick="filterCategory('Home')">Home</button>
+  <button class="filter-chip" onclick="filterCategory('Fitness')">Fitness</button>
+</div>
+<div class="filter-drawer" id="filterDrawer">
+  <div><label>MIN PRICE</label><input id="minPrice" type="number" placeholder="₹0"></div>
+  <div><label>MAX PRICE</label><input id="maxPrice" type="number" placeholder="₹100000"></div>
+  <div><label>RATING</label><select id="ratingFilter"><option value="0">Any rating</option><option value="5">★★★★★</option><option value="4">★★★★☆ & above</option></select></div>
+  <div><label>AVAILABILITY</label><select id="stockFilter"><option value="all">All</option><option value="stock">In stock</option><option value="low">Limited stock</option></select></div>
+  <div class="filter-actions"><button class="apply-filter" onclick="applyAdvancedFilters()">Apply</button><button class="clear-filter" onclick="clearAdvancedFilters()">Clear</button></div>
+</div>
+
+<div class="load-more-wrap"><button class="load-more" id="loadMoreBtn" onclick="loadMoreProducts()">Load More Products</button></div>
+
+<h2 class="section-title">Recently Viewed</h2>
+<section class="recent-grid" id="recentGrid"></section>
+
+<!-- Product Details -->
+<div class="modal large" id="productModal"><div class="checkout-box"><button class="close-modal" onclick="closeProductModal()">×</button><div id="productDetailContent"></div></div></div>
+
+<!-- Account -->
+<div class="modal" id="accountModal"><div class="checkout-box"><button class="close-modal" onclick="closeAccount()">×</button><div class="tabs"><button id="loginTab" class="active" onclick="showAccountTab('login')">Login</button><button id="signupTab" onclick="showAccountTab('signup')">Sign Up</button></div><div id="accountContent"></div></div></div>
+
+<!-- Wishlist -->
+<div class="modal" id="wishlistModal"><div class="checkout-box"><button class="close-modal" onclick="closeWishlist()">×</button><h2>❤️ My Wishlist</h2><div id="wishlistContent"></div></div></div>
+
+<!-- Orders -->
+<div class="modal large" id="ordersModal"><div class="checkout-box"><button class="close-modal" onclick="closeOrders()">×</button><h2>📦 My Orders</h2><div id="ordersContent"></div></div></div>
+
+<!-- Pincode -->
+<div class="modal" id="deliveryModal"><div class="checkout-box"><button class="close-modal" onclick="closeDelivery()">×</button><h2>📍 Check Delivery</h2><p>Enter your 6-digit pincode.</p><div class="pincode-box"><input id="pincodeInput" maxlength="6" placeholder="e.g. 600001"><button onclick="checkPincode()">Check</button></div><div id="pincodeResult"></div></div></div>
+
+<div class="mobile-nav"><button onclick="scrollToTop()"><span>🏠</span>Home</button><button onclick="focusSearch()"><span>🔍</span>Search</button><button onclick="openWishlist()"><span>❤️</span>Wishlist</button><button onclick="openCart()"><span>🛒</span>Cart</button><button onclick="openAccount()"><span>👤</span>Account</button></div>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h3>
+                ZivroHub
+            </h3>
+
+            <p>
+                Your trusted online shopping destination.
+                Quality products at affordable prices.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <p>
+                Home
+            </p>
+
+            <p>
+                Products
+            </p>
+
+            <p>
+                About Us
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Customer Service
+            </h3>
+
+            <p>
+                Contact Us
+            </p>
+
+            <p>
+                Shipping
+            </p>
+
+            <p>
+                Returns
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Contact
+            </h3>
+
+            <p>
+                📧 support@zivrohub.com
+            </p>
+
+            <p>
+                📞 +91 98765 43210
+            </p>
+
+            <p>
+                📍 Tamil Nadu, India
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 ZivroHub.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   PRODUCT DATA
+========================= */
+
+const products = [
+ {id:1,name:"Samsung Galaxy Smartphone",category:"Electronics",price:32999,image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:2,name:"Wireless Noise-Cancelling Headphones",category:"Electronics",price:4999,image:"https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:3,name:"Premium Smart Watch",category:"Electronics",price:6999,image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:4,name:"Ultrabook Laptop",category:"Electronics",price:58999,image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:5,name:"Mirrorless Camera",category:"Electronics",price:44999,image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:6,name:"Bluetooth Portable Speaker",category:"Electronics",price:2999,image:"https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:7,name:"10-inch Android Tablet",category:"Electronics",price:17999,image:"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:8,name:"Men's Premium Cotton T-Shirt",category:"Fashion",price:899,image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:9,name:"Women's Casual Dress",category:"Fashion",price:1799,image:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:10,name:"Running Sneakers",category:"Fashion",price:2499,image:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:11,name:"Classic Sunglasses",category:"Fashion",price:1299,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:12,name:"Leather Backpack",category:"Fashion",price:2199,image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:13,name:"Denim Jacket",category:"Fashion",price:2799,image:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:14,name:"Minimalist Wrist Watch",category:"Fashion",price:3299,image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:15,name:"Modern Coffee Maker",category:"Home",price:4999,image:"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:16,name:"Modern Table Lamp",category:"Home",price:1499,image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:17,name:"Modern Lounge Chair",category:"Home",price:8999,image:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:18,name:"Indoor Green Plant",category:"Home",price:799,image:"https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:19,name:"Ceramic Dinner Set",category:"Home",price:2499,image:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:20,name:"Soft Sofa Cushion Set",category:"Home",price:1199,image:"https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:21,name:"Non-Stick Cookware Set",category:"Home",price:3999,image:"https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:22,name:"Adjustable Dumbbell Set",category:"Fitness",price:5999,image:"https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:23,name:"Premium Yoga Mat",category:"Fitness",price:999,image:"https://images.unsplash.com/photo-1592432678016-e910b452f9a2?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:24,name:"Training Running Shoes",category:"Fitness",price:2999,image:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:25,name:"Stainless Steel Gym Bottle",category:"Fitness",price:899,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:26,name:"Resistance Band Kit",category:"Fitness",price:1299,image:"https://images.unsplash.com/photo-1598289431512-b97b0917affc?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"},
+ {id:27,name:"Gym Training Bench",category:"Fitness",price:8499,image:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=88",rating:"★★★★☆"},
+ {id:28,name:"Smart Fitness Tracker",category:"Fitness",price:2499,image:"https://images.unsplash.com/photo-1576243345690-4e4b79b63288?auto=format&fit=crop&w=800&q=88",rating:"★★★★★"}
+];
+
+
+/* =========================
+   VARIABLES
+========================= */
+
+let displayedProducts = [...products];
+
+let cart =
+    JSON.parse(localStorage.getItem("zivroHubCart"))
+    || [];
+
+
+/* =========================
+   DISPLAY PRODUCTS
+========================= */
+
+function displayProducts(list) {
+
+    const container =
+        document.getElementById("productContainer");
+
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+
+        container.innerHTML = `
+            <h2 style="grid-column:1/-1;text-align:center">
+                No products found 😔
+            </h2>
+        `;
+
+        return;
+    }
+
+
+    list.forEach(product => {
+
+        container.innerHTML += `
+
+            <div class="product-card">
+
+                <button
+                    class="wishlist"
+                    onclick="toggleWishlist(this)">
+                    ♡
+                </button>
+
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}" loading="lazy">
+                </div>
+
+                <div class="product-info">
+
+                    <h3>
+                        ${product.name}
+                    </h3>
+
+                    <p>
+                        Category:
+                        ${product.category}
+                    </p>
+
+                    <div class="rating" aria-label="Rating">
+                        ${product.rating}
+                    </div>
+                    <div class="product-meta">✓ In stock &nbsp; • &nbsp; Free delivery</div>
+
+                    <div class="price">
+
+                        ₹${product.price.toLocaleString("en-IN")}
+
+                    </div>
+
+                    <button
+                        class="add-cart"
+                        onclick="addToCart(${product.id})">
+
+                        Add to Cart 🛒
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   ADD TO CART
+========================= */
+
+function addToCart(id) {
+
+    const product =
+        products.find(p => p.id === id);
+
+    const existing =
+        cart.find(item => item.id === id);
+
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+
+            ...product,
+
+            quantity: 1
+
+        });
+
+    }
+
+
+    saveCart();
+
+    alert(
+        product.name +
+        " added to cart! 🛒"
+    );
+
+}
+
+
+/* =========================
+   SAVE CART
+========================= */
+
+function saveCart() {
+
+    localStorage.setItem(
+        "zivroHubCart",
+        JSON.stringify(cart)
+    );
+
+    updateCart();
+
+}
+
+
+/* =========================
+   UPDATE CART
+========================= */
+
+function updateCart() {
+
+    const cartItems =
+        document.getElementById("cartItems");
+
+    const cartCount =
+        document.getElementById("cartCount");
+
+    const cartTotal =
+        document.getElementById("cartTotal");
+
+
+    cartItems.innerHTML = "";
+
+
+    let total = 0;
+
+    let count = 0;
+
+
+    cart.forEach(item => {
+
+        total +=
+            item.price *
+            item.quantity;
+
+        count +=
+            item.quantity;
+
+
+        cartItems.innerHTML += `
+
+            <div class="cart-item">
+
+                <div class="cart-item-image">
+                    <img src="${item.image}" alt="${item.name}">
+                </div>
+
+                <div class="cart-item-info">
+
+                    <h4>
+                        ${item.name}
+                    </h4>
+
+                    <div class="cart-price">
+
+                        ₹${item.price}
+
+                    </div>
+
+                    <div class="quantity">
+
+                        <button
+                            onclick="changeQuantity(${item.id}, -1)">
+                            −
+                        </button>
+
+                        <span>
+                            ${item.quantity}
+                        </span>
+
+                        <button
+                            onclick="changeQuantity(${item.id}, 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                    <button
+                        class="remove-item"
+                        onclick="removeFromCart(${item.id})">
+
+                        Remove
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+
+            <p style="text-align:center;margin-top:50px">
+
+                Your cart is empty 🛒
+
+            </p>
+
+        `;
+
+    }
+
+
+    cartCount.innerText = count;
+
+    cartTotal.innerText =
+        total.toLocaleString("en-IN");
+
+}
+
+
+/* =========================
+   CHANGE QUANTITY
+========================= */
+
+function changeQuantity(id, change) {
+
+    const item =
+        cart.find(item => item.id === id);
+
+
+    if (!item) return;
+
+
+    item.quantity += change;
+
+
+    if (item.quantity <= 0) {
+
+        cart =
+            cart.filter(
+                item => item.id !== id
+            );
+
+    }
+
+
+    saveCart();
+
+}
+
+
+/* =========================
+   REMOVE CART ITEM
+========================= */
+
+function removeFromCart(id) {
+
+    cart =
+        cart.filter(
+            item => item.id !== id
+        );
+
+    saveCart();
+
+}
+
+
+/* =========================
+   OPEN CART
+========================= */
+
+function openCart() {
+
+    document
+        .getElementById("cartSidebar")
+        .classList
+        .add("open");
+
+}
+
+
+/* =========================
+   CLOSE CART
+========================= */
+
+function closeCart() {
+
+    document
+        .getElementById("cartSidebar")
+        .classList
+        .remove("open");
+
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+function searchProducts() {
+    visibleCount=12;
+
+    const search =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+
+    displayedProducts =
+        products.filter(product =>
+
+            product.name
+            .toLowerCase()
+            .includes(search)
+
+            ||
+
+            product.category
+            .toLowerCase()
+            .includes(search)
+
+        );
+
+
+    displayProducts(
+        displayedProducts
+    );
+
+}
+
+
+document
+    .getElementById("searchInput")
+    .addEventListener(
+        "keyup",
+        searchProducts
+    );
+
+
+/* =========================
+   CATEGORY FILTER
+========================= */
+
+function filterCategory(category) {
+    visibleCount=12;
+
+    if (category === "All") {
+
+        displayedProducts =
+            [...products];
+
+        document
+            .getElementById("productTitle")
+            .innerText =
+            "All Products";
+
+    } else {
+
+        displayedProducts =
+            products.filter(
+                product =>
+                product.category === category
+            );
+
+        document
+            .getElementById("productTitle")
+            .innerText =
+            category + " Products";
+
+    }
+
+
+    displayProducts(
+        displayedProducts
+    );
+
+}
+
+
+/* =========================
+   SORT PRODUCTS
+========================= */
+
+function sortProducts() {
+    visibleCount=12;
+
+    const sort =
+        document
+        .getElementById("sortSelect")
+        .value;
+
+
+    if (sort === "low") {
+
+        displayedProducts.sort(
+            (a, b) =>
+            a.price - b.price
+        );
+
+    }
+
+
+    if (sort === "high") {
+
+        displayedProducts.sort(
+            (a, b) =>
+            b.price - a.price
+        );
+
+    }
+
+
+    displayProducts(
+        displayedProducts
+    );
+
+}
+
+
+/* =========================
+   WISHLIST
+========================= */
+
+function toggleWishlist(button) {
+
+    button.classList.toggle("active");
+
+
+    if (
+        button.classList.contains("active")
+    ) {
+
+        button.innerText = "♥";
+
+    } else {
+
+        button.innerText = "♡";
+
+    }
+
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+function toggleDarkMode() {
+
+    document
+        .body
+        .classList
+        .toggle("dark");
+
+}
+
+
+/* =========================
+   SCROLL PRODUCTS
+========================= */
+
+function scrollToProducts() {
+
+    document
+        .getElementById("productContainer")
+        .scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+}
+
+
+/* =========================
+   CHECKOUT
+========================= */
+
+function openCheckout() {
+
+    if (cart.length === 0) {
+
+        alert(
+            "Your cart is empty!"
+        );
+
+        return;
+
+    }
+
+
+    document
+        .getElementById("checkoutModal")
+        .classList
+        .add("show");
+
+}
+
+
+function closeCheckout() {
+
+    document
+        .getElementById("checkoutModal")
+        .classList
+        .remove("show");
+
+}
+
+
+/* =========================
+   PLACE ORDER
+========================= */
+
+function placeOrder() {
+
+    const name =
+        document
+        .getElementById("customerName")
+        .value;
+
+    const phone =
+        document
+        .getElementById("customerPhone")
+        .value;
+
+    const address =
+        document
+        .getElementById("customerAddress")
+        .value;
+
+    const payment =
+        document
+        .getElementById("paymentMethod")
+        .value;
+
+
+    if (
+        !name ||
+        !phone ||
+        !address ||
+        !payment
+    ) {
+
+        alert(
+            "Please fill all details."
+        );
+
+        return;
+
+    }
+
+
+    alert(
+
+        "🎉 Order placed successfully!\n\n" +
+
+        "Thank you, " +
+        name +
+        "!\n\n" +
+
+        "Payment: " +
+        payment.toUpperCase()
+
+    );
+
+
+    cart = [];
+
+    saveCart();
+
+    closeCheckout();
+
+    closeCart();
+
+
+    document
+        .getElementById("customerName")
+        .value = "";
+
+    document
+        .getElementById("customerPhone")
+        .value = "";
+
+    document
+        .getElementById("customerAddress")
+        .value = "";
+
+}
+
+
+/* INITIAL LOAD MOVED TO ADVANCED FEATURE INITIALIZER */
+
+
+
+
+/* ===== Advanced ZivroHub Features ===== */
+let visibleCount=12;
+let wishlist=JSON.parse(localStorage.getItem('zivroWishlist')||'[]');
+let recent=JSON.parse(localStorage.getItem('zivroRecent')||'[]');
+let orders=JSON.parse(localStorage.getItem('zivroOrders')||'[]');
+let currentUser=JSON.parse(localStorage.getItem('zivroUser')||'null');
+let appliedCoupon=0;
+let filteredBase=[...products];
+
+function productById(id){return products.find(p=>p.id===Number(id));}
+function badgeFor(p){if(p.id%7===0)return 'BEST SELLER'; if(p.id%5===0)return 'SALE'; if(p.id%4===0)return 'NEW'; return '';}
+function getRatingNum(r){return (r.match(/★/g)||[]).length;}
+function escapeHtml(v){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+
+function displayProducts(list){
+  const container=document.getElementById('productContainer'); if(!container)return;
+  filteredBase=list.slice();
+  const visible=list.slice(0,visibleCount); container.innerHTML='';
+  if(!list.length){container.innerHTML='<h2 style="grid-column:1/-1;text-align:center;padding:50px">No products found 😔</h2>';return;}
+  visible.forEach(p=>{const badge=badgeFor(p); const low=p.id%6===0;
+    container.innerHTML+=`<div class="product-card" onclick="openProduct(${p.id})">
+      ${badge?`<div class="product-badge">${badge}</div>`:''}${low?'<div class="product-badge stock-low" style="top:43px">LIMITED STOCK</div>':''}
+      <button class="wishlist" onclick="event.stopPropagation();toggleWishlistProduct(${p.id},this)">${wishlist.includes(p.id)?'♥':'♡'}</button>
+      <div class="product-image"><img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy"></div>
+      <div class="product-info"><h3>${escapeHtml(p.name)}</h3><p>Category: ${p.category}</p><div class="rating">${p.rating}</div><div class="product-meta">✓ In stock • Free delivery</div><div class="price">₹${p.price.toLocaleString('en-IN')}</div><button class="add-cart" onclick="event.stopPropagation();addToCart(${p.id})">Add to Cart 🛒</button><button class="quick-view" onclick="event.stopPropagation();openProduct(${p.id})">👁️ Quick View</button></div>
+    </div>`;
+  });
+  const b=document.getElementById('loadMoreBtn'); if(b)b.style.display=list.length>visibleCount?'inline-block':'none';
+}
+function loadMoreProducts(){visibleCount+=8;displayProducts(filteredBase);}
+function toggleFilters(){document.getElementById('filterDrawer').classList.toggle('show');}
+function applyAdvancedFilters(){
+ const min=Number(document.getElementById('minPrice').value||0),max=Number(document.getElementById('maxPrice').value||Infinity),rating=Number(document.getElementById('ratingFilter').value),stock=document.getElementById('stockFilter').value;
+ let base=[...products].filter(p=>p.price>=min&&p.price<=max&&getRatingNum(p.rating)>=rating);
+ if(stock==='low')base=base.filter(p=>p.id%6===0); if(stock==='stock')base=base.filter(p=>p.id%6!==0); visibleCount=12; displayProducts(base);
+}
+function clearAdvancedFilters(){['minPrice','maxPrice'].forEach(id=>document.getElementById(id).value='');document.getElementById('ratingFilter').value='0';document.getElementById('stockFilter').value='all';visibleCount=12;displayProducts(products);}
+
+function toggleWishlistProduct(id,button){if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);else wishlist.push(id);localStorage.setItem('zivroWishlist',JSON.stringify(wishlist));button.innerText=wishlist.includes(id)?'♥':'♡';button.classList.toggle('active',wishlist.includes(id));}
+function openWishlist(){document.getElementById('wishlistModal').classList.add('show');renderWishlist();}
+function closeWishlist(){document.getElementById('wishlistModal').classList.remove('show');}
+function renderWishlist(){const box=document.getElementById('wishlistContent');if(!wishlist.length){box.innerHTML='<p>Your wishlist is empty.</p>';return;}box.innerHTML=wishlist.map(id=>{const p=productById(id);return `<div class="cart-item"><div class="cart-item-image"><img src="${p.image}"></div><div class="cart-item-info"><h4>${escapeHtml(p.name)}</h4><div class="cart-price">₹${p.price.toLocaleString('en-IN')}</div><button class="add-cart" onclick="addToCart(${p.id});closeWishlist()">Move to Cart</button></div></div>`}).join('');}
+
+function openProduct(id){const p=productById(id);if(!p)return;if(!recent.includes(id))recent.unshift(id);recent=recent.slice(0,8);localStorage.setItem('zivroRecent',JSON.stringify(recent));renderRecent();document.getElementById('productDetailContent').innerHTML=`<div class="product-detail-grid"><div><img class="detail-img" src="${p.image}" alt="${escapeHtml(p.name)}"></div><div><h2>${escapeHtml(p.name)}</h2><div class="detail-rating">${p.rating}</div><div class="detail-price">₹${p.price.toLocaleString('en-IN')}</div><p>Premium ${p.category.toLowerCase()} product selected by ZivroHub. Quality-focused product with free delivery.</p><ul class="detail-specs"><li>Category: ${p.category}</li><li>Availability: In Stock</li><li>Delivery: Free</li><li>Easy returns available</li></ul><div class="pincode-box"><input id="detailPin" maxlength="6" placeholder="Check delivery pincode"><button onclick="checkDetailPin()">Check</button></div><div id="detailPinResult" class="delivery-note"></div><div class="detail-actions"><button class="primary-action" onclick="addToCart(${p.id});closeProductModal()">Add to Cart</button><button class="secondary-action" onclick="toggleWishlistProduct(${p.id},document.querySelector('.wishlist.active')||document.createElement('button'))">♡ Wishlist</button></div><div class="review-box"><b>Customer Reviews</b><div class="review">★★★★★ — Great product and fast delivery.</div><div class="review">★★★★☆ — Good quality for the price.</div></div></div></div>`;document.getElementById('productModal').classList.add('show');}
+function closeProductModal(){document.getElementById('productModal').classList.remove('show');}
+function renderRecent(){const box=document.getElementById('recentGrid');if(!box)return;if(!recent.length){box.innerHTML='<p style="grid-column:1/-1;text-align:center">Your recently viewed products will appear here.</p>';return;}box.innerHTML=recent.map(id=>{const p=productById(id);return `<div class="mini-card" onclick="openProduct(${p.id})"><img src="${p.image}"><div>${escapeHtml(p.name)}<br><span style="color:#0f766e">₹${p.price.toLocaleString('en-IN')}</span></div></div>`}).join('');}
+function renderFeatured(){const box=document.getElementById('featuredGrid');if(!box)return;box.innerHTML=products.slice(0,5).map(p=>`<div class="mini-card" onclick="openProduct(${p.id})"><img src="${p.image}"><div>${escapeHtml(p.name)}<br><span style="color:#0f766e">₹${p.price.toLocaleString('en-IN')}</span></div></div>`).join('');}
+
+function openAccount(){document.getElementById('accountModal').classList.add('show');renderAccount();}
+function closeAccount(){document.getElementById('accountModal').classList.remove('show');}
+function showAccountTab(tab){document.getElementById('loginTab').classList.toggle('active',tab==='login');document.getElementById('signupTab').classList.toggle('active',tab==='signup');renderAccount(tab);}
+function renderAccount(tab='login'){const box=document.getElementById('accountContent');if(currentUser){box.innerHTML=`<h3>Welcome, ${escapeHtml(currentUser.name)} 👋</h3><p class="account-msg">You are signed in.</p><button class="add-cart" onclick="openOrders();closeAccount()">View My Orders</button><br><br><button class="clear-filter" onclick="logoutUser()">Logout</button>`;return;}box.innerHTML=tab==='signup'?`<h3>Create Account</h3><input id="signupName" placeholder="Full Name"><input id="signupEmail" type="email" placeholder="Email"><input id="signupPass" type="password" placeholder="Password"><button class="place-order" onclick="signupUser()">Create Account</button>`:`<h3>Login to ZivroHub</h3><input id="loginEmail" type="email" placeholder="Email"><input id="loginPass" type="password" placeholder="Password"><button class="place-order" onclick="loginUser()">Login</button><p style="margin-top:10px;font-size:12px">Demo account: any email/password you create here is stored only in this browser.</p>`;}
+function signupUser(){const name=document.getElementById('signupName').value,email=document.getElementById('signupEmail').value,pass=document.getElementById('signupPass').value;if(!name||!email||!pass)return alert('Please fill all fields.');localStorage.setItem('zivroAccount',JSON.stringify({name,email,pass}));currentUser={name,email};localStorage.setItem('zivroUser',JSON.stringify(currentUser));alert('Account created successfully!');renderAccount();}
+function loginUser(){const email=document.getElementById('loginEmail').value,pass=document.getElementById('loginPass').value,a=JSON.parse(localStorage.getItem('zivroAccount')||'null');if(!a||a.email!==email||a.pass!==pass)return alert('Account not found. Please sign up first.');currentUser={name:a.name,email:a.email};localStorage.setItem('zivroUser',JSON.stringify(currentUser));renderAccount();}
+function logoutUser(){currentUser=null;localStorage.removeItem('zivroUser');renderAccount();}
+
+function openOrders(){document.getElementById('ordersModal').classList.add('show');renderOrders();}function closeOrders(){document.getElementById('ordersModal').classList.remove('show');}
+function renderOrders(){const box=document.getElementById('ordersContent');if(!orders.length){box.innerHTML='<p>No orders yet. Start shopping!</p>';return;}box.innerHTML=orders.map(o=>`<div class="order-card"><b>Order #${o.id}</b> — ${o.date}<br><span class="order-status">${o.status}</span><p>${o.items.length} item(s) • ₹${o.total.toLocaleString('en-IN')}</p><button class="quick-view" onclick="trackOrder('${o.id}')">Track Order</button></div>`).join('');}
+function trackOrder(id){const o=orders.find(x=>x.id===id);if(!o)return;document.getElementById('ordersContent').innerHTML=`<h3>Order #${o.id}</h3><p>Estimated delivery: 2–5 business days</p><div class="track-line"><div class="track-step done"><div class="track-dot"></div>Confirmed</div><div class="track-step done"><div class="track-dot"></div>Packed</div><div class="track-step done"><div class="track-dot"></div>Shipped</div><div class="track-step"><div class="track-dot"></div>Out for Delivery</div><div class="track-step"><div class="track-dot"></div>Delivered</div></div><button class="quick-view" onclick="renderOrders()">Back to Orders</button>`;}
+
+function checkoutTotal(){let subtotal=cart.reduce((a,i)=>a+i.price*i.quantity,0);let discount=Math.round(subtotal*appliedCoupon);let delivery=subtotal>=999?0:49;let gst=Math.round((subtotal-discount)*.05);return {subtotal,discount,delivery,gst,total:subtotal-discount+delivery+gst};}
+function renderCheckoutSummary(){const x=checkoutTotal();const box=document.getElementById('checkoutSummary');if(box)box.innerHTML=`<div class="cart-summary-line"><span>Subtotal</span><b>₹${x.subtotal.toLocaleString('en-IN')}</b></div><div class="cart-summary-line"><span>Discount</span><b>-₹${x.discount.toLocaleString('en-IN')}</b></div><div class="cart-summary-line"><span>Delivery</span><b>${x.delivery?'₹'+x.delivery:'FREE'}</b></div><div class="cart-summary-line"><span>GST (5%)</span><b>₹${x.gst.toLocaleString('en-IN')}</b></div><hr><div class="cart-summary-line"><strong>Final Total</strong><strong>₹${x.total.toLocaleString('en-IN')}</strong></div>`;}
+function applyCoupon(){const c=document.getElementById('couponInput').value.trim().toUpperCase();if(c==='ZIVRO20'||c==='WELCOME20'){appliedCoupon=.20;alert('20% discount applied!');}else if(c==='ZIVRO10'){appliedCoupon=.10;alert('10% discount applied!');}else{appliedCoupon=0;alert('Invalid coupon code.');}renderCheckoutSummary();}
+function showPaymentFields(){const m=document.getElementById('paymentMethod').value,box=document.getElementById('paymentFields');if(!box)return;if(m==='upi')box.innerHTML='<input id="upiId" placeholder="UPI ID (e.g. name@upi)">';else if(m==='card')box.innerHTML='<input id="cardNumber" maxlength="19" placeholder="Card Number"><div class="account-grid"><input placeholder="MM/YY"><input placeholder="CVV" type="password"></div>';else box.innerHTML='';box.classList.toggle('show',m==='upi'||m==='card');}
+function checkCheckoutPincode(){const pin=document.getElementById('checkoutPincode').value;if(!/^\d{6}$/.test(pin))return document.getElementById('checkoutPincodeResult').innerText='Enter a valid 6-digit pincode.';document.getElementById('checkoutPincodeResult').innerText='✓ Delivery available. Estimated delivery: 2–5 days.';}
+function checkPincode(){const pin=document.getElementById('pincodeInput').value;document.getElementById('pincodeResult').innerText=/^\d{6}$/.test(pin)?'✓ Delivery available to this pincode.':'Please enter a valid 6-digit pincode.';}
+function checkDetailPin(){const pin=document.getElementById('detailPin').value;document.getElementById('detailPinResult').innerText=/^\d{6}$/.test(pin)?'✓ Delivery available.':'Enter a valid 6-digit pincode.';}
+function openDelivery(){document.getElementById('deliveryModal').classList.add('show')}function closeDelivery(){document.getElementById('deliveryModal').classList.remove('show')}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}function focusSearch(){document.getElementById('searchInput').focus();scrollToTop()}
+
+function updateCategoryCounts(){document.querySelectorAll('.category-card').forEach(c=>{const h=c.querySelector('h3');if(!h)return;const n=h.innerText.trim();const count=n==='All'?products.length:products.filter(p=>p.category===n).length;const pp=c.querySelector('p');if(pp)pp.innerText=count+' Products';});}
+function updateSearchSuggestions(){const input=document.getElementById('searchInput'),box=document.getElementById('searchSuggestions');if(!input||!box)return;const q=input.value.toLowerCase().trim();if(!q){box.innerHTML='';return;}const matches=products.filter(p=>p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)).slice(0,6);box.innerHTML=matches.map(p=>`<div onclick="openProduct(${p.id});document.getElementById('searchSuggestions').innerHTML=''">${escapeHtml(p.name)} <small>• ${p.category}</small></div>`).join('');}
+document.getElementById('searchInput').addEventListener('input',updateSearchSuggestions);
+
+// Replace checkout opener with summary rendering
+const originalOpenCheckout=openCheckout;openCheckout=function(){if(!cart.length){alert('Your cart is empty!');return;}renderCheckoutSummary();document.getElementById('checkoutModal').classList.add('show');};
+// Replace order placement with a persistent demo order system
+const originalPlaceOrder=placeOrder;placeOrder=function(){const name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim(),address=document.getElementById('customerAddress').value.trim(),payment=document.getElementById('paymentMethod').value;if(!name||!phone||!address||!payment)return alert('Please fill all checkout details.');if(!/^\d{10}$/.test(phone.replace(/\D/g,'')))return alert('Enter a valid 10-digit phone number.');const x=checkoutTotal();const order={id:'ZV'+Date.now().toString().slice(-8),date:new Date().toLocaleDateString('en-IN'),items:cart.map(i=>({...i})),total:x.total,status:'Confirmed',payment};orders.unshift(order);localStorage.setItem('zivroOrders',JSON.stringify(orders));cart=[];saveCart();closeCheckout();closeCart();appliedCoupon=0;alert('🎉 Order placed successfully! Order #'+order.id);renderOrders();};
+
+// Countdown timer
+let dealSeconds=5*60*60;setInterval(()=>{dealSeconds--;if(dealSeconds<0)dealSeconds=5*60*60;const h=String(Math.floor(dealSeconds/3600)).padStart(2,'0'),m=String(Math.floor(dealSeconds%3600/60)).padStart(2,'0'),sec=String(dealSeconds%60).padStart(2,'0');const el=document.getElementById('dealCountdown');if(el)el.textContent=`${h}:${m}:${sec}`;},1000);
+
+// Initialize advanced UI
+visibleCount=12;displayProducts(products);updateCart();updateCategoryCounts();renderFeatured();renderRecent();
+
+</script>
+
+</body>
+</html>
